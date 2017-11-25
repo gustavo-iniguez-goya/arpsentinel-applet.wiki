@@ -1,0 +1,16 @@
+# Troubleshooting
+
+* The applet always displays _0 devices_
+  1. Check out if _arpalert_ is running (`ps ax|grep arpalert`). If not take a look at /var/log/arpalert.log
+  2. Check out if the dbus service is running: `ps ax|grep arpalert-service`
+  3. Send a message to the applet and see if the status text is updated:
+    - `qdbus --system org.arpsentinel /org/arpsentinel sendAlert "1" "2" "3" "4" "5" "6"`
+
+* The applet fails to load
+  - Check out that the DBUS Service is running (`ps ax|grep arpalert-service`).
+  - If it's not, launch it manually (`~/.arpsentinel-applet/bin/arpalert-service.py`) and add the applet afterwards.
+
+* Gathering logs when reporting an issue:
+  - Press _ALT+F2_ and type _lg_
+  - Press Windows key + l, and select the extension tab.
+  - `tail -f ~/.cinnamon/glass.log`
