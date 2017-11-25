@@ -1,5 +1,3 @@
-# Troubleshooting
-
 * The applet always displays _0 devices_
   1. Check out if _arpalert_ is running (`ps ax|grep arpalert`). If not take a look at /var/log/arpalert.log
   2. Check out if the dbus service is running: `ps ax|grep arpalert-service`
