@@ -6,8 +6,11 @@
     - or: `gdbus call --system --dest org.arpsentinel --object-path /org/arpsentinel --method org.arpsentinel.alerts.sendAlert "1" "2" "3" "4" "5" "6"`
 
 * The applet fails to load
-  - Check out that the DBUS Service is running (`ps ax|grep arpalert-service`).
+  - Check if the DBUS Service is running (`ps ax|grep arpalert-service`).
   - If it's not, launch it manually (`~/.arpsentinel-applet/bin/arpalert-service.py`) and add the applet afterwards.
+  - Remember that `arpalert` must be installed and running.
+  - Once you've executed arpalert-service.py manually, run this command: `~/.arpsentinel-applet/bin/arpalert.sh 1 2 3 4 5 6`, and see again if the DBUS service is running (`ps ax|grep arpalert-service`).
+  - If it's, add the applet to the panel.
 
 * Gathering logs when reporting an issue:
   - Press _ALT+F2_ and type _lg_
