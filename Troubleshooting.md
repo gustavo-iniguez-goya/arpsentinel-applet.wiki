@@ -4,6 +4,7 @@
   3. Send a message to the applet and see if the status text is updated:
     - `qdbus --system org.arpsentinel /org/arpsentinel sendAlert "1" "2" "3" "4" "5" "6"`
     - or: `gdbus call --system --dest org.arpsentinel --object-path /org/arpsentinel --method org.arpsentinel.alerts.sendAlert "1" "2" "3" "4" "5" "6"`
+  4. Restart arpalert: `sudo service arpalert restart || sudo /etc/init.d/arpalert restart`
 
 * The applet fails to load
   - Check if the DBUS Service is running (`ps ax|grep arpalert-service`).
